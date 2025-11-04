@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Kyyn Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+  <style>
+    /* ==== BACKGROUND & PAGE AUTH ==== */
+    body.page-auth {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      background-attachment: fixed;
+      background-size: cover;
+      color: #fff;
+    }
+
+    /* ==== CARD (LOGIN CONTAINER) ==== */
+    .auth-main.card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      width: 90%;
+      max-width: 380px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    .auth-main h2 {
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    /* ==== INPUTS ==== */
+    .form input {
+      display: block;
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #333;
+      transition: 0.3s;
+    }
+
+    .form input:focus {
+      outline: none;
+      background: #fff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+
+    /* ==== BUTTONS ==== */
+    .btn.primary {
+      background: #2575fc;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn.primary:hover {
+      background: #1e5ee6;
+    }
+
+    .auth-actions {
+      margin-top: 10px;
+    }
+
+    .auth-actions .link {
+      background: transparent;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: underline;
+      margin: 5px;
+      font-size: 14px;
+    }
+
+    .muted {
+      margin-top: 15px;
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    .logo {
+      width: 80px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    .auth-header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+
+    /* ==== MODAL ==== */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .modal-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 360px;
+      color: #333;
+    }
+
+    .modal-card h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .modal-card input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    /* ==== ANIMATIONS ==== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="page-auth">
+  <header class="site-header auth-header">
+    <img src="img/logo.png" alt="Logo" class="logo" />
+    <h1>Kyyn Store</h1>
+  </header>
+
+  <main class="auth-main card">
+    <h2>Masuk ke akun</h2>
+    <form id="loginForm" class="form">
+      <input id="email" type="email" placeholder="Email" required />
+      <input id="password" type="password" placeholder="Password" required />
+      <button id="loginBtn" class="btn primary">Login</button>
+      <div class="auth-actions">
+        <button id="openRegister" class="link" type="button">Daftar</button>
+        <button id="openForgot" class="link" type="button">Lupa Password?</button>
+      </div>
+    </form>
+    <p class="muted">Gunakan akun dari data pengguna (lihat data.js) atau daftar baru.</p>
+  </main>
+
+  <!-- Modals -->
+  <div id="modalRegister" class="modal">
+    <div class="modal-card">
+      <h3>Daftar Akun Baru</h3>
+      <input id="regName" placeholder="Nama lengkap" />
+      <input id="regEmail" placeholder="Email" />
+      <input id="regPassword" placeholder="Password" type="password" />
+      <div class="modal-actions">
+        <button id="btnRegister" class="btn primary">Daftar</button>
+        <button class="btn" data-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalForgot" class="modal">
+    <div class="modal-card">
+      <h3>Reset Password</h3>
+      <input id="forgotEmail" placeholder="Masukkan email" />
+      <div class="modal-actions">
+        <button id="btnForgot" class="btn primary">Kirim Link (simulasi)</button>
+        <button class="btn" data-close>Close</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

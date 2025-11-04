@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard - Toko Buku Online</title>
+  <style>
+    /* Reset dasar */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #6a11cb, #2575fc, #f7971e, #ffd200);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(0,0,0,0.25);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      border-radius: 0 0 20px 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo { height: 50px; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-actions .btn { padding: 0.5rem 1rem; border-radius: 8px; border: none; cursor: pointer; }
+    .header-actions .btn.ghost { background: transparent; border: 1px solid #fff; color: #fff; }
+
+    main.container { padding: 2rem; flex: 1; }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+
+    .tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 120px;
+      font-size: 1.2rem;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .tile:hover {
+      transform: translateY(-5px) perspective(500px) rotateX(5deg) scale(1.05);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.6);
+      background: rgba(255,255,255,0.2);
+    }
+
+    .chat-widget {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 300px;
+      max-height: 400px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .chat-widget.closed { transform: translateY(100%); }
+
+    .chat-header { padding: 0.5rem; background: rgba(0,0,0,0.25); display: flex; justify-content: space-between; align-items: center; }
+    .chat-body { flex: 1; padding: 0.5rem; overflow-y: auto; }
+    .chat-footer { display: flex; }
+    .chat-footer input { flex: 1; padding: 0.5rem; border: none; border-radius: 0; }
+    .chat-footer button { padding: 0.5rem 1rem; border: none; cursor: pointer; }
+
+    .modal {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      display: none; justify-content: center; align-items: center;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .modal-card {
+      background: #222; padding: 1.5rem; border-radius: 15px;
+      min-width: 300px; max-width: 400px;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+
+    .modal-card button { padding: 0.5rem 1rem; border-radius: 8px; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <img src="https://via.placeholder.com/50x50?text=Logo" alt="Logo" class="logo" />
+    <h1>Toko Buku Online</h1>
+    <div class="header-actions">
+      <span id="notifBell" class="notif">🔔<span id="notifCount" class="badge">0</span></span>
+      <button id="btnProfile" class="btn small">Profil</button>
+      <a href="login.html" id="btnLogout" class="btn small ghost">Keluar</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="dashboard-top card">
+      <h2 id="greeting">Selamat Datang</h2>
+      <p id="welcomeText" class="muted">Kelola toko bukumu dengan mudah</p>
+    </section>
+
+    <section class="dashboard-grid">
+      <a class="tile" href="stok.html">📚 Katalog & Stok</a>
+      <a class="tile" href="checkout.html">🛒 Keranjang & Checkout</a>
+      <a class="tile" href="tracking.html">🚚 Tracking Pengiriman</a>
+      <a class="tile" href="#" id="openOrders">🧾 Riwayat Pembelian</a>
+    </section>
+  </main>
+
+  <!-- Simple chat widget -->
+  <div id="chatWidget" class="chat-widget closed">
+    <div class="chat-header">Chat Admin <button id="chatToggle" class="btn tiny">✖</button></div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-footer">
+      <input id="chatInput" placeholder="Tulis pesan..." />
+      <button id="chatSend" class="btn tiny">Kirim</button>
+    </div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div id="modalOrders" class="modal">
+    <div class="modal-card">
+      <h3>Riwayat Pembelian</h3>
+      <div id="ordersList"></div>
+      <div class="modal-actions"><button data-close class="btn">Tutup</button></div>
+    </div>
+  </div>
+
+</body>
+</html>
